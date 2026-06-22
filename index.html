@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gateway Project Solutions — Rail & Construction Consultancy</title>
-  <meta name="description" content="Rail and construction consultancy specialising in CDM, engineering assurance, temporary works, and health & safety. Nearly 40 years' combined experience.">
+  <title>Gateway Solutions — Engineering, Design & Construction Training</title>
+  <meta name="description" content="Gateway Solutions provides integrated engineering management, practical design solutions and CITB-accredited construction training for infrastructure projects.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -12,558 +12,235 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --slate:   #1C2B3A;
-      --slate2:  #243447;
-      --red:     #C0392B;
-      --red2:    #A93226;
-      --offwhite:#F5F2ED;
-      --steel:   #E8EEF3;
-      --grey:    #7A8A99;
-      --dark:    #0F1B26;
+      --navy:    #1a2b4a;
+      --navy2:   #223260;
+      --teal:    #2a9d8f;
+      --teal2:   #21867a;
+      --offwhite:#f7f7f5;
+      --steel:   #e4eaf0;
+      --grey:    #7a8a99;
+      --dark:    #0d1b2a;
+      --text:    #2c3e50;
     }
 
     html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--offwhite); color: var(--text); font-size: 16px; line-height: 1.6; }
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--offwhite);
-      color: var(--slate);
-      font-size: 16px;
-      line-height: 1.6;
-    }
-
-    /* ── NAV ── */
+    /* NAV */
     nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      background: var(--slate);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 2rem;
-      height: 64px;
-      border-bottom: 2px solid var(--red);
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem; height: 68px;
+      border-bottom: 2px solid var(--teal);
     }
-
-    .nav-logo {
-      display: flex;
-      align-items: baseline;
-      gap: 0.5rem;
-      text-decoration: none;
-    }
-
-    .nav-logo-main {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 800;
-      font-size: 1.4rem;
-      color: #fff;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-    }
-
-    .nav-logo-sub {
-      font-size: 0.7rem;
-      color: var(--grey);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-weight: 500;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--steel);
-      text-decoration: none;
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      transition: color 0.2s;
-    }
-
+    .nav-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    .nav-logo-wordmark { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.6rem; color: #fff; letter-spacing: 0.04em; text-transform: uppercase; }
+    .nav-logo-wordmark span { color: var(--teal); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { color: #c8d8e8; text-decoration: none; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
     .nav-links a:hover { color: #fff; }
+    .nav-cta { background: var(--teal) !important; color: #fff !important; padding: 0.45rem 1.2rem; font-weight: 600 !important; transition: background 0.2s !important; }
+    .nav-cta:hover { background: var(--teal2) !important; }
 
-    .nav-cta {
-      background: var(--red);
-      color: #fff !important;
-      padding: 0.4rem 1rem;
-      font-weight: 600 !important;
-      transition: background 0.2s !important;
-    }
-
-    .nav-cta:hover { background: var(--red2) !important; color: #fff !important; }
-
-    /* ── HERO ── */
+    /* HERO */
     #home {
-      background: var(--dark);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 120px 4rem 4rem;
-      position: relative;
+      position: relative; min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 0 5rem 0;
       overflow: hidden;
     }
-
-    #home::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--red);
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('images/hero-site.jpg');
+      background-size: cover; background-position: center 30%;
+      filter: brightness(0.45);
     }
-
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 5rem;
+      max-width: 900px;
+    }
     .hero-eyebrow {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--red);
-      margin-bottom: 1.5rem;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--teal);
+      margin-bottom: 1.2rem;
+      display: flex; align-items: center; gap: 0.8rem;
     }
-
+    .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 2px; background: var(--teal); }
     .hero-heading {
       font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 800;
-      font-size: clamp(3.5rem, 9vw, 8rem);
-      line-height: 0.92;
-      color: #fff;
-      text-transform: uppercase;
-      letter-spacing: -0.01em;
-      max-width: 900px;
-      margin-bottom: 2.5rem;
+      font-weight: 800; font-size: clamp(3.2rem, 7vw, 6.5rem);
+      line-height: 0.95; color: #fff; text-transform: uppercase;
+      letter-spacing: -0.01em; margin-bottom: 2rem;
     }
-
-    .hero-heading em {
-      font-style: normal;
-      color: var(--red);
-    }
-
     .hero-sub {
-      font-size: 1.05rem;
-      color: var(--grey);
-      max-width: 540px;
-      line-height: 1.7;
-      margin-bottom: 3rem;
+      font-size: 1.05rem; color: #c8d8e8;
+      max-width: 520px; line-height: 1.75; margin-bottom: 2.5rem;
       font-weight: 300;
     }
-
-    .hero-actions {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
     .btn-primary {
-      background: var(--red);
-      color: #fff;
-      padding: 0.85rem 2rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: background 0.2s;
-      display: inline-block;
+      background: var(--teal); color: #fff;
+      padding: 0.9rem 2rem; font-size: 0.85rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      text-decoration: none; transition: background 0.2s; display: inline-block;
     }
-
-    .btn-primary:hover { background: var(--red2); }
-
+    .btn-primary:hover { background: var(--teal2); }
     .btn-ghost {
-      border: 1px solid var(--grey);
-      color: var(--steel);
-      padding: 0.85rem 2rem;
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: border-color 0.2s, color 0.2s;
-      display: inline-block;
+      border: 1px solid rgba(255,255,255,0.4); color: #fff;
+      padding: 0.9rem 2rem; font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      text-decoration: none; transition: border-color 0.2s; display: inline-block;
     }
+    .btn-ghost:hover { border-color: #fff; }
 
-    .btn-ghost:hover { border-color: #fff; color: #fff; }
-
-    .hero-stat-row {
-      position: absolute;
-      bottom: 3rem;
-      right: 4rem;
-      display: flex;
-      gap: 3rem;
+    /* STATS BAR */
+    .stats-bar {
+      background: var(--navy); padding: 2rem 5rem;
+      display: flex; gap: 4rem; flex-wrap: wrap;
     }
-
-    .hero-stat {
-      text-align: right;
-    }
-
-    .hero-stat-num {
+    .stat { display: flex; flex-direction: column; }
+    .stat-num {
       font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 800;
-      font-size: 2.8rem;
-      color: #fff;
-      line-height: 1;
-      display: block;
+      font-weight: 800; font-size: 2.4rem; color: var(--teal); line-height: 1;
     }
+    .stat-label { font-size: 0.72rem; color: var(--grey); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.2rem; }
 
-    .hero-stat-label {
-      font-size: 0.7rem;
-      color: var(--grey);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-top: 0.3rem;
-      display: block;
-    }
-
-    /* ── SECTIONS ── */
-    section { padding: 6rem 4rem; }
-
+    /* SECTIONS */
+    section { padding: 6rem 5rem; }
     .section-eyebrow {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--red);
-      margin-bottom: 1rem;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 0.8rem;
+      display: flex; align-items: center; gap: 0.8rem;
     }
-
+    .section-eyebrow::before { content: ''; display: block; width: 24px; height: 2px; background: var(--teal); }
     .section-heading {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.05;
-      text-transform: uppercase;
-      color: var(--slate);
-      margin-bottom: 1.5rem;
-      max-width: 600px;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: clamp(2rem, 3.5vw, 2.8rem); line-height: 1.05;
+      text-transform: uppercase; color: var(--navy); margin-bottom: 1.2rem;
     }
+    .section-intro { font-size: 1rem; color: #555; max-width: 580px; line-height: 1.8; margin-bottom: 3rem; }
 
-    .section-intro {
-      font-size: 1rem;
-      color: #555;
-      max-width: 560px;
-      line-height: 1.75;
-      margin-bottom: 3rem;
+    /* PILLARS */
+    #services { background: #fff; }
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 3rem; }
+    .pillar {
+      position: relative; overflow: hidden;
+      min-height: 520px; display: flex; flex-direction: column; justify-content: flex-end;
     }
-
-    /* ── SERVICES ── */
-    #services {
-      background: var(--slate);
+    .pillar-bg {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      transition: transform 0.5s ease;
     }
-
-    #services .section-heading { color: #fff; }
-    #services .section-intro { color: var(--grey); }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.08);
-      margin-top: 3rem;
+    .pillar:hover .pillar-bg { transform: scale(1.04); }
+    .pillar::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(13,27,42,0.92) 0%, rgba(13,27,42,0.3) 60%, transparent 100%);
     }
+    .pillar-content { position: relative; z-index: 2; padding: 2.5rem; }
+    .pillar-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.7rem; color: var(--teal); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .pillar-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.6rem; text-transform: uppercase; color: #fff; line-height: 1.1; margin-bottom: 0.8rem; }
+    .pillar-desc { font-size: 0.85rem; color: #b0c4d4; line-height: 1.7; margin-bottom: 1.2rem; }
+    .pillar-list { list-style: none; }
+    .pillar-list li { font-size: 0.78rem; color: #8eb0c8; padding: 0.4rem 0; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 0.5rem; }
+    .pillar-list li::before { content: '—'; color: var(--teal); font-weight: 700; }
 
-    .service-card {
-      background: var(--slate2);
-      padding: 2rem;
-      transition: background 0.2s;
+    /* ABOUT */
+    #about { background: var(--offwhite); }
+    .about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 3rem; }
+    .about-image { position: relative; }
+    .about-image img { width: 100%; display: block; }
+    .about-image-badge {
+      position: absolute; bottom: -1.5rem; right: -1.5rem;
+      background: var(--teal); padding: 1.5rem 2rem;
     }
+    .about-badge-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 2.5rem; color: #fff; line-height: 1; display: block; }
+    .about-badge-label { font-size: 0.68rem; color: rgba(255,255,255,0.8); letter-spacing: 0.1em; text-transform: uppercase; }
+    .about-text p { font-size: 0.95rem; color: #444; line-height: 1.85; margin-bottom: 1.2rem; }
+    .about-text .section-heading { color: var(--navy); }
 
-    .service-card:hover { background: #2d4159; }
+    .team-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 2rem; }
+    .team-card { background: #fff; padding: 1.5rem; border-top: 3px solid var(--teal); }
+    .team-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--navy); margin-bottom: 0.2rem; }
+    .team-quals { font-size: 0.7rem; color: var(--teal); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.7rem; }
+    .team-bio { font-size: 0.82rem; color: #555; line-height: 1.7; }
+    .team-linkedin { display: inline-block; margin-top: 0.7rem; font-size: 0.72rem; font-weight: 600; color: var(--teal); text-decoration: none; letter-spacing: 0.04em; text-transform: uppercase; }
 
-    .service-num {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 0.75rem;
-      color: var(--red);
-      letter-spacing: 0.12em;
-      margin-bottom: 0.8rem;
-      display: block;
-    }
-
-    .service-title {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 1.2rem;
-      text-transform: uppercase;
-      color: #fff;
-      letter-spacing: 0.02em;
-      margin-bottom: 0.75rem;
-      line-height: 1.2;
-    }
-
-    .service-desc {
-      font-size: 0.85rem;
-      color: var(--grey);
-      line-height: 1.7;
-    }
-
-    /* ── ABOUT ── */
-    #about {
-      background: var(--offwhite);
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5rem;
-      align-items: start;
-      margin-top: 3rem;
-    }
-
-    .about-body p {
-      font-size: 0.95rem;
-      color: #444;
-      line-height: 1.8;
-      margin-bottom: 1.2rem;
-    }
-
-    .team-cards {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .team-card {
-      background: var(--steel);
-      padding: 1.8rem;
-      border-left: 3px solid var(--red);
-    }
-
-    .team-name {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 1.2rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--slate);
-      margin-bottom: 0.2rem;
-    }
-
-    .team-quals {
-      font-size: 0.75rem;
-      color: var(--red);
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      margin-bottom: 0.8rem;
-      text-transform: uppercase;
-    }
-
-    .team-bio {
-      font-size: 0.85rem;
-      color: #555;
-      line-height: 1.7;
-    }
-
-    .team-linkedin {
-      display: inline-block;
-      margin-top: 0.8rem;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--red);
-      text-decoration: none;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-
-    .team-linkedin:hover { text-decoration: underline; }
-
-    /* ── SISTER COMPANY BANNER ── */
+    /* HSW BANNER */
     .hsw-banner {
-      background: var(--slate);
-      padding: 2.5rem 4rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2rem;
-      flex-wrap: wrap;
+      background: var(--navy2); padding: 2.5rem 5rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
     }
-
-    .hsw-text {
-      color: var(--grey);
-      font-size: 0.9rem;
-      max-width: 600px;
-      line-height: 1.6;
-    }
-
-    .hsw-text strong {
-      color: #fff;
-      font-weight: 600;
-    }
-
+    .hsw-text { color: #8eb0c8; font-size: 0.92rem; max-width: 620px; line-height: 1.6; }
+    .hsw-text strong { color: #fff; }
     .hsw-link {
-      background: transparent;
-      border: 1px solid var(--grey);
-      color: var(--steel);
-      padding: 0.7rem 1.5rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: border-color 0.2s, color 0.2s;
+      border: 1px solid var(--teal); color: var(--teal);
+      padding: 0.7rem 1.5rem; font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.07em; text-transform: uppercase; text-decoration: none;
+      white-space: nowrap; transition: all 0.2s;
     }
+    .hsw-link:hover { background: var(--teal); color: #fff; }
 
-    .hsw-link:hover { border-color: #fff; color: #fff; }
-
-    /* ── CONTACT ── */
-    #contact {
-      background: var(--dark);
-      color: #fff;
-    }
-
+    /* CONTACT */
+    #contact { background: var(--dark); }
     #contact .section-heading { color: #fff; }
     #contact .section-intro { color: var(--grey); }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5rem;
-      margin-top: 3rem;
-    }
-
-    .contact-detail {
-      margin-bottom: 1.8rem;
-    }
-
-    .contact-label {
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--red);
-      margin-bottom: 0.35rem;
-    }
-
-    .contact-value {
-      font-size: 1rem;
-      color: var(--steel);
-    }
-
-    .contact-value a {
-      color: var(--steel);
-      text-decoration: none;
-    }
-
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; margin-top: 3rem; }
+    .contact-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.3rem; }
+    .contact-value { font-size: 0.95rem; color: #c8d8e8; margin-bottom: 1.6rem; }
+    .contact-value a { color: #c8d8e8; text-decoration: none; transition: color 0.2s; }
     .contact-value a:hover { color: #fff; }
-
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-field { display: flex; flex-direction: column; gap: 0.3rem; }
+    .form-field label { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--grey); }
+    .form-field input, .form-field textarea {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      color: #fff; padding: 0.8rem 1rem; font-family: 'Inter', sans-serif; font-size: 0.9rem;
+      outline: none; transition: border-color 0.2s; width: 100%;
     }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-
-    .form-field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-    }
-
-    .form-field label {
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--grey);
-    }
-
-    .form-field input,
-    .form-field textarea {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.12);
-      color: #fff;
-      padding: 0.75rem 1rem;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.9rem;
-      outline: none;
-      transition: border-color 0.2s;
-      width: 100%;
-    }
-
-    .form-field input:focus,
-    .form-field textarea:focus {
-      border-color: var(--red);
-    }
-
+    .form-field input:focus, .form-field textarea:focus { border-color: var(--teal); }
     .form-field textarea { resize: vertical; min-height: 120px; }
-
     .form-submit {
-      background: var(--red);
-      color: #fff;
-      border: none;
-      padding: 0.9rem 2rem;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.2s;
-      align-self: flex-start;
+      background: var(--teal); color: #fff; border: none;
+      padding: 0.9rem 2rem; font-family: 'Inter', sans-serif; font-size: 0.85rem;
+      font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      cursor: pointer; transition: background 0.2s; align-self: flex-start;
     }
+    .form-submit:hover { background: var(--teal2); }
 
-    .form-submit:hover { background: var(--red2); }
-
-    /* ── FOOTER ── */
+    /* FOOTER */
     footer {
-      background: #0a1520;
-      padding: 2rem 4rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      border-top: 1px solid rgba(255,255,255,0.06);
+      background: #070f18; padding: 2rem 5rem;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
     }
+    .footer-copy { font-size: 0.75rem; color: var(--grey); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 0.75rem; color: var(--grey); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: #c8d8e8; }
 
-    .footer-copy {
-      font-size: 0.75rem;
-      color: var(--grey);
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 1.5rem;
-    }
-
-    .footer-links a {
-      font-size: 0.75rem;
-      color: var(--grey);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .footer-links a:hover { color: var(--steel); }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 768px) {
-      nav { padding: 0 1.2rem; }
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 0 1.5rem; }
       .nav-links { display: none; }
       section { padding: 4rem 1.5rem; }
-      #home { padding: 100px 1.5rem 8rem; }
-      .hero-stat-row { position: static; flex-direction: row; margin-top: 3rem; justify-content: flex-start; }
-      .hero-stat { text-align: left; }
-      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      #home { padding: 0; }
+      .hero-content { padding: 0 1.5rem; }
+      .stats-bar { padding: 2rem 1.5rem; gap: 2rem; }
+      .pillars { grid-template-columns: 1fr; }
+      .pillar { min-height: 380px; }
+      .about-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .about-image-badge { right: 0; bottom: 0; }
+      .team-cards { grid-template-columns: 1fr; }
       .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
       .form-row { grid-template-columns: 1fr; }
       .hsw-banner { padding: 2rem 1.5rem; }
       footer { padding: 1.5rem; flex-direction: column; align-items: flex-start; }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      * { transition: none !important; }
-    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
@@ -571,8 +248,7 @@
 <!-- NAV -->
 <nav>
   <a href="#home" class="nav-logo">
-    <span class="nav-logo-main">Gateway</span>
-    <span class="nav-logo-sub">Project Solutions</span>
+    <span class="nav-logo-wordmark">Gateway <span>Solutions</span></span>
   </a>
   <ul class="nav-links">
     <li><a href="#services">Services</a></li>
@@ -583,101 +259,119 @@
 
 <!-- HERO -->
 <section id="home">
-  <p class="hero-eyebrow">Rail & Construction Consultancy</p>
-  <h1 class="hero-heading">Engineering<br>Assurance<br>You Can <em>Build On</em></h1>
-  <p class="hero-sub">Gateway Project Solutions provides a full suite of collaborative engineering, quality, health and safety assurance support for those working within the rail and construction environment.</p>
-  <div class="hero-actions">
-    <a href="#services" class="btn-primary">Our Services</a>
-    <a href="#contact" class="btn-ghost">Get in Touch</a>
-  </div>
-  <div class="hero-stat-row">
-    <div class="hero-stat">
-      <span class="hero-stat-num">40</span>
-      <span class="hero-stat-label">Years' Experience</span>
-    </div>
-    <div class="hero-stat">
-      <span class="hero-stat-num">2</span>
-      <span class="hero-stat-label">Industry Sectors</span>
-    </div>
-    <div class="hero-stat">
-      <span class="hero-stat-num">UK</span>
-      <span class="hero-stat-label">Wide Coverage</span>
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Rail & Infrastructure Consultancy</p>
+    <h1 class="hero-heading">Engineering<br>Assurance<br>On Every<br>Project</h1>
+    <p class="hero-sub">Integrated engineering management, practical design solutions and CITB-accredited training — supporting safe, compliant and efficient infrastructure delivery.</p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">Our Services</a>
+      <a href="#contact" class="btn-ghost">Get in Touch</a>
     </div>
   </div>
 </section>
 
-<!-- SERVICES -->
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat"><span class="stat-num">40</span><span class="stat-label">Years' Combined Experience</span></div>
+  <div class="stat"><span class="stat-num">CITB</span><span class="stat-label">Accredited Training</span></div>
+  <div class="stat"><span class="stat-num">CDM</span><span class="stat-label">Principal Designer Appointments</span></div>
+  <div class="stat"><span class="stat-num">UK</span><span class="stat-label">Wide Coverage</span></div>
+</div>
+
+<!-- SERVICES / THREE PILLARS -->
 <section id="services">
   <p class="section-eyebrow">What We Do</p>
-  <h2 class="section-heading">A Full Spectrum of Specialist Services</h2>
-  <p class="section-intro">From feasibility through to commissioning, our expertise spans the entire project lifecycle across rail and construction.</p>
+  <h2 class="section-heading">Three Pillars of Expertise</h2>
+  <p class="section-intro">Gateway Solutions supports the safe, compliant and efficient delivery of infrastructure and construction projects through three integrated service areas.</p>
 
-  <div class="services-grid">
-    <div class="service-card">
-      <span class="service-num">01</span>
-      <div class="service-title">CDM Compliance</div>
-      <p class="service-desc">Support for Client, Principal Designer, Designer and Principal Contractor Duty Holders. Full CDM 2015 compliance across all project stages.</p>
+  <div class="pillars">
+    <div class="pillar">
+      <div class="pillar-bg" style="background-image: url('images/site-management.jpg');"></div>
+      <div class="pillar-content">
+        <div class="pillar-num">01 — Engineering</div>
+        <div class="pillar-title">Project Engineering Management & Assurance</div>
+        <p class="pillar-desc">Integrated support to manage, coordinate and assure your projects — ensuring safety, compliance and efficient delivery from design through to completion.</p>
+        <ul class="pillar-list">
+          <li>Engineering management and coordination</li>
+          <li>Technical oversight and design integration</li>
+          <li>CDM Principal Designer appointments</li>
+          <li>Rail: CEM, CRE and PE appointments</li>
+          <li>CSM and BIM implementation</li>
+        </ul>
+      </div>
     </div>
-    <div class="service-card">
-      <span class="service-num">02</span>
-      <div class="service-title">Engineering Management & Assurance</div>
-      <p class="service-desc">End-to-end expertise across the project lifecycle — feasibility, design, construction, commissioning, and handover — with a system-wide integration approach.</p>
+    <div class="pillar">
+      <div class="pillar-bg" style="background-image: url('images/design-team.jpg'); background-position: center top;"></div>
+      <div class="pillar-content">
+        <div class="pillar-num">02 — Design</div>
+        <div class="pillar-title">Design Consultancy (Civil & Temporary Works)</div>
+        <p class="pillar-desc">Practical, buildable design solutions that support safe and efficient construction, with a strong focus on real-world delivery and temporary works expertise.</p>
+        <ul class="pillar-list">
+          <li>Civil engineering design</li>
+          <li>Temporary works design to BS5975</li>
+          <li>Design brief to on-site coordination</li>
+          <li>Quality control and inspection plans</li>
+          <li>Feasibility studies</li>
+        </ul>
+      </div>
     </div>
-    <div class="service-card">
-      <span class="service-num">03</span>
-      <div class="service-title">Rail Specialist Support</div>
-      <p class="service-desc">Full suite of collaborative engineering, quality, health and safety assurance for the rail environment. CEM, CRE and PE appointments for design and construction disciplines.</p>
-    </div>
-    <div class="service-card">
-      <span class="service-num">04</span>
-      <div class="service-title">Engineering Training & Consultancy</div>
-      <p class="service-desc">Specialist training for engineering disciplines including Temporary Works to BS5975. Support from design brief through to on-site co-ordination and supervision.</p>
-    </div>
-    <div class="service-card">
-      <span class="service-num">05</span>
-      <div class="service-title">Quality Control & Workmanship</div>
-      <p class="service-desc">Right first time construction using Inspection and Test Plans, quality processes and specifications tailored to client requirements.</p>
-    </div>
-    <div class="service-card">
-      <span class="service-num">06</span>
-      <div class="service-title">Quality Assurance & Audits</div>
-      <p class="service-desc">Management systems refinement using lean techniques, proactive auditing and continual improvement. Feasibility studies, CSM and BIM implementation.</p>
+    <div class="pillar">
+      <div class="pillar-bg" style="background-image: url('images/training.jpg');"></div>
+      <div class="pillar-content">
+        <div class="pillar-num">03 — Training</div>
+        <div class="pillar-title">Construction Training (CITB Accredited)</div>
+        <p class="pillar-desc">Industry-recognised training designed to build competent, compliant and capable teams across construction and infrastructure projects.</p>
+        <ul class="pillar-list">
+          <li>Temporary Works Coordinator</li>
+          <li>CITB-accredited courses</li>
+          <li>Delivered by experienced engineers</li>
+          <li>Practical, real-world application</li>
+          <li>Flexible delivery to suit project needs</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ABOUT -->
 <section id="about">
-  <p class="section-eyebrow">Who We Are</p>
-  <h2 class="section-heading">Industry Experience That Goes the Distance</h2>
-
-  <div class="about-grid">
-    <div class="about-body">
-      <p>Gateway Project Solutions Ltd is led by John and Shelley Stiles, who together bring nearly 40 years of experience across the construction and rail industries.</p>
-      <p>Our broad spectrum of abilities through the project lifecycle enables us to provide an innovative and unique service of high quality and efficiency — combining engineering excellence with health, safety and wellbeing expertise.</p>
-      <p>Our team is supported by associates handpicked to ensure we achieve excellent levels of service for all our clients.</p>
-      <p>We are members of leading professional bodies and maintain the highest standards of competence, compliance and continuous development.</p>
-    </div>
-    <div class="team-cards">
-      <div class="team-card">
-        <div class="team-name">John Stiles</div>
-        <div class="team-quals">MEng CEng MICE IMaPS · Director</div>
-        <p class="team-bio">John's key areas of expertise were developed in the Design and Build environment of Balfour Beatty Rail's Civil Engineering division, covering permanent works design, temporary works management, and more recently engineering assurance for major infrastructure clients.</p>
-        <a href="https://www.linkedin.com/in/" class="team-linkedin">LinkedIn Profile →</a>
+  <div class="about-layout">
+    <div class="about-image">
+      <img src="images/cad-design.jpg" alt="Gateway Solutions engineer reviewing temporary works drawings">
+      <div class="about-image-badge">
+        <span class="about-badge-num">40</span>
+        <span class="about-badge-label">Years' Experience</span>
       </div>
-      <div class="team-card">
-        <div class="team-name">Shelley Stiles</div>
-        <div class="team-quals">Ba(Hons) MSc CMIOSH · Director</div>
-        <p class="team-bio">Shelley's experience in health and safety management spans both public and private sectors, including HSEQ management for building, civil engineering and rail construction projects. She provides consultancy support for major infrastructure clients in CDM and CSM.</p>
-        <a href="https://www.linkedin.com/in/" class="team-linkedin">LinkedIn Profile →</a>
+    </div>
+    <div class="about-text">
+      <p class="section-eyebrow">Who We Are</p>
+      <h2 class="section-heading">Experience That Goes the Distance</h2>
+      <p>Gateway Solutions Ltd is led by John and Shelley Stiles, who together bring nearly 40 years of experience across the construction and rail industries.</p>
+      <p>John's expertise was forged in the Design and Build environment of Balfour Beatty Rail's Civil Engineering division — where buildability, efficiency and tight project constraints were everything. His work spans permanent works design, temporary works management, and engineering assurance for major infrastructure clients.</p>
+      <p>Shelley's background in HSEQ management spans public and private sectors, including CDM, CSM and health, safety and wellbeing consultancy for some of the UK's largest infrastructure programmes.</p>
+      <p>Our team is supported by associates handpicked to ensure excellent levels of service for all our clients.</p>
+      <div class="team-cards">
+        <div class="team-card">
+          <div class="team-name">John Stiles</div>
+          <div class="team-quals">MEng CEng MICE IMaPS · Director</div>
+          <p class="team-bio">Engineering management, temporary works, design assurance and infrastructure delivery.</p>
+          <a href="https://www.linkedin.com/in/" class="team-linkedin">LinkedIn →</a>
+        </div>
+        <div class="team-card">
+          <div class="team-name">Shelley Stiles</div>
+          <div class="team-quals">Ba(Hons) MSc CMIOSH · Director</div>
+          <p class="team-bio">HSEQ management, CDM compliance and health, safety & wellbeing consultancy.</p>
+          <a href="https://www.linkedin.com/in/" class="team-linkedin">LinkedIn →</a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SISTER COMPANY BANNER -->
+<!-- HSW BANNER -->
 <div class="hsw-banner">
-  <p class="hsw-text">For health, safety and wellbeing services, we work closely with our sister company <strong>Gateway Consultants (HSW) Ltd</strong> — enabling us to deliver the full combined suite of engineering, quality and HSW assurance support.</p>
+  <p class="hsw-text">For health, safety and wellbeing services, we work closely with our sister company <strong>Gateway Consultants (HSW) Ltd</strong> — enabling us to deliver the full combined suite of engineering, quality and HSW assurance support across your projects.</p>
   <a href="mailto:shelley@gatewayhsw.co.uk" class="hsw-link">HSW Enquiries →</a>
 </div>
 
@@ -685,53 +379,35 @@
 <section id="contact">
   <p class="section-eyebrow">Get In Touch</p>
   <h2 class="section-heading">Let's Talk About Your Project</h2>
-  <p class="section-intro">We work with clients across the UK rail and construction sectors. Contact us to discuss how we can support your project.</p>
+  <p class="section-intro">We work with clients across the UK rail and construction sectors. Get in touch to discuss how we can support your next project.</p>
 
   <div class="contact-grid">
-    <div class="contact-details">
-      <div class="contact-detail">
-        <div class="contact-label">Main Office</div>
-        <div class="contact-value"><a href="tel:01283575238">01283 575238</a></div>
+    <div>
+      <div class="contact-label">Main Office</div>
+      <div class="contact-value"><a href="tel:01283575238">01283 575238</a></div>
+      <div class="contact-label">Email</div>
+      <div class="contact-value"><a href="mailto:john@gatewaysolutions.uk">john@gatewaysolutions.uk</a></div>
+      <div class="contact-label">John Stiles — Direct</div>
+      <div class="contact-value">
+        <a href="tel:07594505417">07594 505417</a><br>
+        <a href="mailto:john.stiles@gateway-ps.co.uk">john.stiles@gateway-ps.co.uk</a>
       </div>
-      <div class="contact-detail">
-        <div class="contact-label">Email</div>
-        <div class="contact-value"><a href="mailto:office@gateway-ps.co.uk">office@gateway-ps.co.uk</a></div>
-      </div>
-      <div class="contact-detail">
-        <div class="contact-label">John Stiles — Direct</div>
-        <div class="contact-value">
-          <a href="tel:07594505417">07594 505417</a><br>
-          <a href="mailto:john.stiles@gateway-ps.co.uk">john.stiles@gateway-ps.co.uk</a>
-        </div>
-      </div>
-      <div class="contact-detail">
-        <div class="contact-label">Shelley Stiles — HSW Enquiries</div>
-        <div class="contact-value">
-          <a href="tel:07791633143">07791 633143</a><br>
-          <a href="mailto:shelley@gatewayhsw.co.uk">shelley@gatewayhsw.co.uk</a>
-        </div>
+      <div class="contact-label">Shelley Stiles — HSW</div>
+      <div class="contact-value">
+        <a href="tel:07791633143">07791 633143</a><br>
+        <a href="mailto:shelley@gatewayhsw.co.uk">shelley@gatewayhsw.co.uk</a>
       </div>
     </div>
-
     <form class="contact-form" onsubmit="return false;">
       <div class="form-row">
-        <div class="form-field">
-          <label for="fname">Name</label>
-          <input type="text" id="fname" name="name" placeholder="Your name">
-        </div>
-        <div class="form-field">
-          <label for="femail">Email</label>
-          <input type="email" id="femail" name="email" placeholder="your@email.com">
-        </div>
+        <div class="form-field"><label for="fname">Name</label><input type="text" id="fname" placeholder="Your name"></div>
+        <div class="form-field"><label for="fco">Company</label><input type="text" id="fco" placeholder="Your company"></div>
       </div>
-      <div class="form-field">
-        <label for="fsubject">Subject</label>
-        <input type="text" id="fsubject" name="subject" placeholder="How can we help?">
+      <div class="form-row">
+        <div class="form-field"><label for="femail">Email</label><input type="email" id="femail" placeholder="your@email.com"></div>
+        <div class="form-field"><label for="ftel">Phone</label><input type="tel" id="ftel" placeholder="Your number"></div>
       </div>
-      <div class="form-field">
-        <label for="fmessage">Message</label>
-        <textarea id="fmessage" name="message" placeholder="Tell us about your project..."></textarea>
-      </div>
+      <div class="form-field"><label for="fmsg">Message</label><textarea id="fmsg" placeholder="Tell us about your project..."></textarea></div>
       <button type="submit" class="form-submit">Send Enquiry</button>
     </form>
   </div>
@@ -739,7 +415,7 @@
 
 <!-- FOOTER -->
 <footer>
-  <p class="footer-copy">© 2026 Gateway Project Solutions Ltd. All rights reserved.</p>
+  <p class="footer-copy">© 2026 Gateway Solutions Ltd. All rights reserved.</p>
   <div class="footer-links">
     <a href="#">Terms & Conditions</a>
     <a href="#">Privacy Policy</a>
